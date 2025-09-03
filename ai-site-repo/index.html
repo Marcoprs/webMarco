@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Il Mio Sito</title>
+  <meta name="description" content="Sito one-page moderno e responsivo" />
+  <style>
+    :root{
+      --bg:#0f172a;       /* slate-900 */
+      --card:#111827;     /* gray-900 */
+      --muted:#94a3b8;    /* slate-400 */
+      --text:#e5e7eb;     /* gray-200 */
+      --brand:#22c55e;    /* green-500 */
+      --brand-2:#06b6d4;  /* cyan-500 */
+      --ring:rgba(34,197,94,.35);
+      --shadow:0 8px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial; color:var(--text); background:radial-gradient(1200px 800px at 10% -10%, rgba(34,197,94,.12), transparent 60%),
+      radial-gradient(1000px 700px at 110% 10%, rgba(6,182,212,.12), transparent 60%), var(--bg);
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+    /* NAV */
+    nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(150%) blur(8px); background:rgba(15,23,42,.6); border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .logo{width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow:0 6px 20px rgba(34,197,94,.35)}
+    .links{display:flex; gap:20px}
+    .links a{opacity:.85}
+    .links a:hover{opacity:1}
+    .menu-btn{display:none; background:transparent; border:0; color:var(--text); font-size:22px}
+    @media (max-width:800px){
+      .links{display:none}
+      .menu-btn{display:block}
+      #mobile{display:none; position:fixed; inset:64px 0 auto 0; background:rgba(15,23,42,.95); border-bottom:1px solid rgba(255,255,255,.06)}
+      #mobile .container{display:grid; gap:12px; padding:16px 20px 24px}
+      #mobile a{padding:12px 8px; border-radius:12px}
+      #mobile a:hover{background:rgba(255,255,255,.05)}
+    }
+
+    /* HERO */
+    header.hero{padding:96px 0 56px; position:relative; overflow:hidden}
+    .hero h1{font-size:clamp(32px,6vw,56px); line-height:1.05; margin:0 0 16px}
+    .hero p{max-width:720px; color:var(--muted); margin:0 0 28px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:14px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.04); color:var(--text); text-decoration:none; box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#052e16; font-weight:700; border:0}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* FEATURES */
+    section{padding:56px 0}
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .card{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+    .eyebrow{letter-spacing:.2em; text-transform:uppercase; color:var(--muted); font-size:12px}
+    h2{font-size:clamp(22px,4vw,36px); margin:8px 0 12px}
+    .icon{width:28px; height:28px; border-radius:10px; display:inline-grid; place-items:center; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#052e16; font-weight:900; box-shadow:0 8px 20px var(--ring)}
+    @media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width:600px){.grid{grid-template-columns:1fr}}
+
+    /* PRICING */
+    .pricing{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+    .price{font-size:32px; font-weight:800}
+    .muted{color:var(--muted)}
+
+    /* CONTACT */
+    form{display:grid; gap:12px}
+    input,textarea{width:100%; padding:12px 14px; background:#0b1221; color:var(--text); border:1px solid rgba(255,255,255,.08); border-radius:12px}
+    input:focus,textarea:focus{outline:2px solid var(--ring); border-color:transparent}
+    .success{display:none; padding:12px; border-radius:12px; background:rgba(34,197,94,.15); border:1px solid rgba(34,197,94,.35)}
+
+    /* FOOTER */
+    footer{padding:40px 0; border-top:1px solid rgba(255,255,255,.06); color:var(--muted)}
+
+    /* AI Chat Widget */
+    #ai-toggle{position:fixed; right:20px; bottom:20px; z-index:70; border:0; padding:12px 14px; border-radius:999px; box-shadow:var(--shadow); background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#052e16; font-weight:800}
+    #ai-panel{position:fixed; right:20px; bottom:84px; width:min(380px,calc(100% - 24px)); max-height:70vh; display:none; z-index:70; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+    .ai-header{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; background:rgba(15,23,42,.8); border-bottom:1px solid rgba(255,255,255,.06)}
+    .ai-messages{display:grid; gap:8px; padding:12px; max-height:50vh; overflow:auto; background:rgba(255,255,255,.02)}
+    .message{padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.08)}
+    .message.user{background:#0b1221; justify-self:end}
+    .message.bot{background:rgba(34,197,94,.12); border-color:rgba(34,197,94,.35)}
+    .ai-form{display:flex; gap:8px; padding:12px; border-top:1px solid rgba(255,255,255,.06); background:rgba(15,23,42,.6)}
+    #ai-input{flex:1; padding:12px 14px; background:#0b1221; color:var(--text); border:1px solid rgba(255,255,255,.08); border-radius:12px}
+    #ai-input:focus{outline:2px solid var(--ring); border-color:transparent}
+    .spinner{width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:var(--brand); border-radius:50%; display:inline-block; animation:spin 1s linear infinite; vertical-align:-3px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand"><span class="logo"></span> <span>Il Mio Sito</span></div>
+      <div class="links">
+        <a href="#caratteristiche">Caratteristiche</a>
+        <a href="#prezzi">Prezzi</a>
+        <a href="#contatti">Contatti</a>
+      </div>
+      <button class="menu-btn" aria-label="Apri menu" onclick="toggleMenu()">☰</button>
+    </div>
+    <div id="mobile">
+      <div class="container">
+        <a href="#caratteristiche" onclick="toggleMenu()">Caratteristiche</a>
+        <a href="#prezzi" onclick="toggleMenu()">Prezzi</a>
+        <a href="#contatti" onclick="toggleMenu()">Contatti</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Benvenut* 👋</p>
+      <h1>Un sito moderno, veloce e responsivo — pronto da personalizzare</h1>
+      <p>Questa è una base one-page con sezione caratteristiche, prezzi e contatti. Modifica testi, colori e immagini e pubblica online in pochi minuti.</p>
+      <div class="cta">
+        <a class="btn primary" href="#contatti">Inizia ora</a>
+        <a class="btn" href="#caratteristiche">Scopri di più</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="caratteristiche">
+      <p class="eyebrow">Perché sceglierlo</p>
+      <h2>Caratteristiche principali</h2>
+      <div class="grid">
+        <div class="card"><span class="icon">⚡</span>
+          <h3>Prestazioni</h3>
+          <p class="muted">Markup minimale e nessuna dipendenza: caricamento istantaneo.</p>
+        </div>
+        <div class="card"><span class="icon">🧩</span>
+          <h3>Modulare</h3>
+          <p class="muted">Blocchi riutilizzabili per aggiungere sezioni rapidamente.</p>
+        </div>
+        <div class="card"><span class="icon">🔒</span>
+          <h3>Accessibile</h3>
+          <p class="muted">Contrasto elevato, focus visibili e semantica corretta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="prezzi">
+      <p class="eyebrow">Semplice e chiaro</p>
+      <h2>Piani & Prezzi</h2>
+      <div class="pricing">
+        <div class="card">
+          <h3>Starter</h3>
+          <p class="price">€0</p>
+          <p class="muted">Per progetti personali</p>
+          <ul>
+            <li>Hosting statico</li>
+            <li>1 pagina</li>
+            <li>Supporto community</li>
+          </ul>
+          <a class="btn" href="#contatti">Scegli</a>
+        </div>
+        <div class="card" style="border-color: rgba(34,197,94,.5)">
+          <h3>Pro</h3>
+          <p class="price">€9/mese</p>
+          <p class="muted">Per freelance & PMI</p>
+          <ul>
+            <li>Fino a 10 pagine</li>
+            <li>Modulo contatti</li>
+            <li>Dominio personalizzato</li>
+          </ul>
+          <a class="btn primary" href="#contatti">Scegli</a>
+        </div>
+        <div class="card">
+          <h3>Business</h3>
+          <p class="price">€29/mese</p>
+          <p class="muted">Per e-commerce o cataloghi</p>
+          <ul>
+            <li>Pagine illimitate</li>
+            <li>Analitiche</li>
+            <li>Integrazioni</li>
+          </ul>
+          <a class="btn" href="#contatti">Scegli</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contatti">
+      <p class="eyebrow">Parliamone</p>
+      <h2>Contatti</h2>
+      <div class="card">
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <input type="text" name="nome" placeholder="Il tuo nome" required aria-label="Nome" />
+          <input type="email" name="email" placeholder="La tua email" required aria-label="Email" />
+          <textarea name="messaggio" rows="4" placeholder="Scrivi un messaggio" aria-label="Messaggio"></textarea>
+          <button class="btn primary" type="submit">Invia</button>
+          <div id="success" class="success" role="status">Grazie! Ti contatteremo al più presto.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Il Mio Sito • Tutti i diritti riservati</div>
+  </footer>
+
+  <!-- AI Chat Widget -->
+  <button id="ai-toggle" class="btn primary" aria-label="Apri chat IA">💬</button>
+  <aside id="ai-panel" role="dialog" aria-modal="true" aria-label="Assistente IA">
+    <div class="ai-header">
+      <strong>Assistente IA</strong>
+      <button id="ai-close" class="btn" style="padding:6px 10px">✕</button>
+    </div>
+    <div id="ai-messages" class="ai-messages" aria-live="polite"></div>
+    <form id="ai-form" class="ai-form">
+      <input id="ai-input" type="text" placeholder="Scrivi un messaggio..." required aria-label="Messaggio" />
+      <button class="btn primary" type="submit">Invia</button>
+    </form>
+    <div class="muted" style="font-size:12px; padding:0 12px 12px">⚠️ L'IA può commettere errori. Verifica le informazioni importanti.</div>
+  </aside>
+
+  <script>
+    // Mobile menu
+    function toggleMenu(){
+      const m = document.getElementById('mobile');
+      m.style.display = m.style.display === 'block' ? 'none' : 'block';
+    }
+    // Fake submit handler (sostituisci con integrazione reale)
+    function handleSubmit(e){
+      e.preventDefault();
+      const ok = document.getElementById('success');
+      ok.style.display = 'block';
+      e.target.reset();
+    }
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ====== AI CHAT WIDGET ======
+    window.AI_ENDPOINT = window.AI_ENDPOINT || '/api/chat';
+
+    const ai = { panel:null, toggle:null, close:null, messages:null, form:null, input:null };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      ai.panel = document.getElementById('ai-panel');
+      ai.toggle = document.getElementById('ai-toggle');
+      ai.close = document.getElementById('ai-close');
+      ai.messages = document.getElementById('ai-messages');
+      ai.form = document.getElementById('ai-form');
+      ai.input = document.getElementById('ai-input');
+
+      ai.toggle.addEventListener('click', () => ai.panel.style.display = 'block');
+      ai.close.addEventListener('click', () => ai.panel.style.display = 'none');
+
+      ai.form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = ai.input.value.trim();
+        if(!text) return;
+        addMessage('user', escapeHTML(text));
+        ai.input.value='';
+        const thinking = addMessage('bot', '<span class="spinner" aria-hidden="true"></span> Sto pensando…');
+        try{
+          const reply = await callAI(text);
+          thinking.remove();
+          addMessage('bot', escapeHTML(reply));
+        }catch(err){
+          thinking.remove();
+          addMessage('bot', '😕 Errore nel contattare l\'IA. Riprova più tardi.');
+          console.error(err);
+        }
+      });
+    });
+
+    function addMessage(role, html){
+      const el = document.createElement('div');
+      el.className = `message ${role}`;
+      el.innerHTML = html;
+      ai.messages.appendChild(el);
+      ai.messages.scrollTop = ai.messages.scrollHeight;
+      return el;
+    }
+
+    function escapeHTML(s){return s.replace(/[<>]/g, c => ({'<':'&lt;','>':'&gt;'}[c]));}
+
+    async function callAI(userText){
+      const res = await fetch(window.AI_ENDPOINT, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ messages: [{ role:'user', content: userText }] })
+      });
+      if(!res.ok) throw new Error('HTTP '+res.status);
+      const data = await res.json();
+      return data.reply || data.output || data.message || '';
+    }
+  </script>
+</body>
+</html>
